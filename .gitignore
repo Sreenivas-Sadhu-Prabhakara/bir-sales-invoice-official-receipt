@@ -1,0 +1,20 @@
+# the built binary
+/bir-sales-invoice-official-receipt
+/bir-sales-invoice-official-receipt.exe
+
+# the register — these are somebody's issued invoices and receipts, never commit them
+*-data.json
+*-data.json.tmp-*
+sales-journal.csv
+cash-receipts-book.csv
+general-journal.csv
+
+# scratch space for this build
+.tmp/
+
+# editor and OS litter
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/

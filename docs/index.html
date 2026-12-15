@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>BIR Sales Invoice &amp; Official Receipt Issuer · Open MSME</title>
+<meta name="description" content="A free, single-binary tool for Philippine professionals and service MSMEs: issues sales invoices and official receipts from your own registered number series, gap-free and append-only, with every field the Code puts on the face of the document, the Alphanumeric Tax Code from your Certificate of Registration, the VAT or non-VAT breakdown worked once on the sum, and a double-entry export to your books of accounts.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Invoice &amp; Receipt Issuer <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Professional and service MSMEs · Philippines</p>
+    <h1>BIR sales invoice and official receipt issuer, with the books of accounts export</h1>
+    <p class="lede">Since the Ease of Paying Taxes Act the <strong>sales invoice</strong> is the document that records a sale of services and the official receipt only acknowledges the money when it comes in. This issues both from your own registered number series — in order, never twice, never back-dated — refuses to spend a number while a mandated field is missing, records the Alphanumeric Tax Code from your own Certificate of Registration against every document, and turns the lot into the double entry your books of accounts need.</p>
+    <div class="who">
+      <span class="pill">Consultants, agencies, clinics, firms, freelancers</span>
+      <span class="pill reg">NIRC ss. 108 · 113 · 116 · 237 · 238 · RA 11976</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+
+    <p>A generic invoice app will happily issue you a document numbered 1, 2, 7, 3. A BIR-registered invoice is not that kind of document. It comes out of a range somebody authorised, it carries a set of fields that are not optional, it may not be edited after it has gone to the customer, and every number in the range has to be accounted for. This tool does the five things that follow from that.</p>
+
+    <p><strong>It controls the numbers.</strong> You register the range you are authorised to use — the first and last number, the title exactly as it is printed on the form, the Authority to Print number and its date, and the validity if your authority states one. From then on the tool hands out the next number and only the next number: never outside the range, never twice, never skipping one. A control sheet per range shows what has been issued, cancelled and spoiled, how many are left, which number is next, and every unaccounted-for number below the highest one used. Invoices and receipts are numbered separately, because they are printed separately.</p>
+
+    <p><strong>It will not let a document out with a mandated field missing.</strong> Every draft is checked as you type and checked again before a number is spent: the date of the transaction, the quantity, the unit cost and the description of the service; your registered name, business style, address and taxpayer identification number with its branch code; the customer's name, address and taxpayer number once the sale is one that needs them. Each finding names the rule it rests on, or says plainly that it is this tool's own convention. A finding marked <em>fix</em> blocks the document; warnings and notes do not.</p>
+
+    <p><strong>It gets the VAT or non-VAT breakdown right, and it knows which one you are.</strong> A VAT-registered seller's invoice splits the sale into its VATable, zero-rated and VAT-exempt parts with the VAT shown separately. A seller who is not registered for VAT charges none, and the tool will not let a line on their document claim otherwise — a non-VAT business issuing something that reads like a VAT invoice is the mistake this half of the tool exists to prevent. Prices may be typed VAT-inclusive or VAT-exclusive; either way the sale figures plus the VAT add up to the total exactly.</p>
+
+    <p><strong>It records your Alphanumeric Tax Code, and it will not guess one.</strong> The ATC is the code that tells the Bureau which tax a sale falls under. The codes you are registered for are printed on your own <strong>Certificate of Registration, BIR Form 2303</strong>, and this tool ships none of its own: you copy them in, say what each covers and which treatment it belongs to, and from then on the tool checks that the code on a document is one you registered and that it does not contradict your VAT status. Totals are then grouped by code, which is the grouping a return asks for.</p>
+
+    <p><strong>It posts to the books of accounts.</strong> This is the part a numbered invoice pad cannot do. Every live document becomes double entry: an invoice debits receivables with the total and credits service income with the sale and output VAT with the tax; a receipt debits cash with what came in and the creditable withholding tax with what the customer kept back, and credits receivables with what it settled. The debits equal the credits, the tool says so on the page, and if they ever did not it would say that instead of handing you a set of books that will not post.</p>
+
+    <h2>A worked example</h2>
+
+    <p>Reyes Consulting Services Inc. is VAT-registered, trading as <em>Reyes Consulting</em>, TIN 123-456-789-00000. Its Authority to Print covers service invoices 1 to 100 and official receipts 1 to 100, both dated 5 January 2026. It bills Acme Trading Corporation for June: a ₱25,000 monthly retainer, and 6.5 hours of workshop facilitation at ₱1,333.33 an hour.</p>
+
+    <pre>SERVICE INVOICE (VAT-REGISTERED)            SI-001      15 December 2026
+ATC ZZ100 · Sale of services, as registered
+
+Management consultancy, June 2026 retainer   1 month  × 25,000.00   25,000.00
+Workshop facilitation                      6.5 hours ×  1,333.33    8,666.65
+
+  VATable sales                                                    33,666.65
+  VAT at 12%                                                        4,040.00
+  Zero-rated sales                                                      0.00
+  VAT-exempt sales                                                      0.00
+  TOTAL AMOUNT DUE                                                  37,706.65</pre>
+
+    <p>The second line is the one worth looking at. Six and a half hours at ₱1,333.33 is ₱8,666.645 — half a centavo. The tool rounds the line once, to ₱8,666.65, and then works the VAT <strong>once on the sum of ₱33,666.65</strong> rather than line by line. That is why the printed VAT is exactly twelve per cent of the printed VATable sales and the two reconcile. Rounding each line's VAT separately and adding up would have put the VAT line a centavo away from the sales line above it, and an invoice whose own figures do not reconcile to each other is the invoice an examiner stops at.</p>
+
+    <p>Acme pays in full on 15 December, keeping back ₱2,500 of creditable withholding tax:</p>
+
+    <pre>OFFICIAL RECEIPT (VAT-REGISTERED)           OR-001      15 December 2026
+
+  Invoices settled              SI-001 (37,706.65)
+  Received by                   bank transfer, BDO 15 Dec 2026
+  Tax withheld                   2,500.00
+  CASH RECEIVED                 35,206.65</pre>
+
+    <p>The tool shows what the withholding <em>would</em> have been at the rate in your profile — ten per cent of the VAT-exclusive ₱33,666.65, or ₱3,366.67 — beside what Acme actually kept. It is a prompt to ask a question, nothing more: the real rate depends on the income payment, on whether you are an individual or a corporation, and on the sworn declaration you filed, so nothing turns on the figure and the tool files nothing.</p>
+
+    <p>And in the books:</p>
+
+    <pre>SALES JOURNAL             15 Dec   SI-001   Accounts Receivable        37,706.65
+                          15 Dec   SI-001     Service Income                      33,666.65
+                          15 Dec   SI-001     Output VAT Payable                   4,040.00
+
+CASH RECEIPTS BOOK        15 Dec   OR-001   Cash on Hand               35,206.65
+                          15 Dec   OR-001   Creditable Withholding Tax  2,500.00
+                          15 Dec   OR-001     Accounts Receivable                 37,706.65
+
+                                            debits  75,413.30 = credits 75,413.30</pre>
+
+    <p>Then invoice 2 jams in the printer. It is recorded as <strong>spoiled</strong>, with the reason, and the next invoice is number 3 — so there is no hole in the run that nobody can explain.</p>
+
+    <h2>Who it's for</h2>
+    <p>Philippine <strong>professionals, agencies and service MSMEs</strong>: consultants, accountants, architects, engineers, lawyers, doctors and clinics, design and marketing agencies, IT and bookkeeping practices, trainers, freelancers — anyone registered with the Bureau who issues invoices and receipts from printed booklets or loose-leaf forms and keeps manual or loose-leaf books of accounts.</p>
+    <p>It is for the practice without an accounting system that the Bureau has accredited. If you run a registered computerised accounting system, the invoices come out of that; this tool is for everybody else, and it deliberately does not pretend to be one.</p>
+
+    <h2>The named rules it implements</h2>
+
+    <table class="breakdown">
+      <thead><tr><th>Rule</th><th>Instrument</th><th>In the tool</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>An invoice is issued for each sale of goods or services, and the invoice — not the official receipt — is the principal document for a sale of services</td>
+          <td>National Internal Revenue Code, s. 237, as amended by the <strong>Ease of Paying Taxes Act, Republic Act No. 11976</strong></td>
+          <td>Sales are counted from invoices on the invoice date; the official receipt is a supplementary document that acknowledges a collection against invoices already issued</td>
+        </tr>
+        <tr>
+          <td>The name, business style and address of the purchaser on a document covering professional fees, commissions, compensations or rentals</td>
+          <td>National Internal Revenue Code, s. 237</td>
+          <td>Business style is a field of its own on both the seller and the customer, with the interface saying what it actually is — the trade name, not a description of the trade</td>
+        </tr>
+        <tr>
+          <td>Invoicing requirements of a VAT-registered person: the seller's name and taxpayer number; the VAT shown as a separate item; the date, quantity, unit cost and description; the purchaser's name, address and taxpayer number for a sale at or above the threshold or to a VAT-registered person</td>
+          <td>National Internal Revenue Code, s. 113</td>
+          <td>Every one of these is a check that blocks the document; the buyer-details threshold is a parameter you set</td>
+        </tr>
+        <tr>
+          <td>Value-added tax on the sale of services</td>
+          <td>National Internal Revenue Code, s. 108</td>
+          <td>Default rate of 12 per cent, editable, worked once on the sum of the VATable lines; zero-rated and VAT-exempt sales shown as their own figures</td>
+        </tr>
+        <tr>
+          <td>Percentage tax on a person whose sales do not exceed the VAT threshold and who is not VAT-registered</td>
+          <td>National Internal Revenue Code, s. 116</td>
+          <td>A non-VAT profile charges no VAT and the period summary accrues the percentage tax at your rate, on both possible bases — see below</td>
+        </tr>
+        <tr>
+          <td>Invoices are printed only under authority from the Commissioner</td>
+          <td>National Internal Revenue Code, s. 238; Authority to Print applied for on <strong>BIR Form 1906</strong></td>
+          <td>Every number belongs to a registered range carrying its authority number and date; nothing may be dated before that date or after a validity you entered</td>
+        </tr>
+        <tr>
+          <td>The taxes and Alphanumeric Tax Codes a taxpayer is registered for</td>
+          <td><strong>Certificate of Registration, BIR Form 2303</strong></td>
+          <td>You enter the codes from your own certificate; the tool ships none, checks the code on a document is one of yours, and totals sales by code</td>
+        </tr>
+        <tr>
+          <td>Certificate of creditable tax withheld at source</td>
+          <td><strong>BIR Form 2307</strong></td>
+          <td>The withholding on a receipt is debited to creditable withholding tax in the cash receipts book, and the tool reminds you to ask the customer for the certificate</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>What it deliberately does not assert</h2>
+
+    <p>The hard part of a compliance tool is not the arithmetic. It is knowing which figures you are entitled to state. These are the places this tool stops short, and says so in the interface.</p>
+
+    <details class="assumptions" open>
+      <summary>Every figure, and what it is based on</summary>
+      <p><strong>No table of Alphanumeric Tax Codes.</strong> Not one code ships with this tool. The codes a business is registered for are printed on its own Certificate of Registration, and a wrong code on a legally significant document is worse than a blank one. You copy yours in; the tool then checks what you typed against what you registered.</p>
+      <p><strong>The VAT rate — 12 per cent.</strong> Section 108 of the Code. Editable, because a rate in a statute is a rate a statute can change.</p>
+      <p><strong>The percentage tax rate — 3 per cent.</strong> Section 116. It was temporarily reduced to one per cent for a period under Republic Act No. 11534 and has since returned to three. Editable, and labelled <em>verify against the current BIR issuance</em>.</p>
+      <p><strong>Which base the percentage tax falls on — we show both.</strong> Section 116 speaks of gross sales or receipts, and the Ease of Paying Taxes Act moved a sale of services from a collection basis to an invoice basis for VAT purposes. We could not state with confidence which base a current percentage-tax return takes, so the tool shows the tax at your rate on <em>what you invoiced in the window</em> and on <em>what you collected in it</em>, side by side, and tells you to settle the question against the current issuance rather than picking one and being quietly wrong.</p>
+      <p><strong>The buyer-details threshold.</strong> The Code sets a value at or above which the purchaser's name, address and taxpayer number go on the face of the invoice, and that value has been amended. The tool ships a default, applies it, and labels it to be verified. Set it to whatever the current issuance says.</p>
+      <p><strong>The expected withholding rate — 10 per cent, and nothing turns on it.</strong> It is shown beside what the customer actually withheld, as a prompt to ask a question. The rate that really applies depends on the income payment, on whether the payee is an individual or a corporation, and on the payee's own sworn declaration. The tool neither computes your withholding obligation nor files anything.</p>
+      <p><strong>The VAT registration threshold.</strong> Carried as an editable figure for reference only. Nothing in the tool is decided by it: whether you are registered for VAT is a fact about your registration, which you tell the tool, not something it works out from your turnover.</p>
+      <p><strong>Account titles.</strong> The Bureau prescribes none. The defaults are the ordinary titles for a service business and every one of them is yours to change.</p>
+      <p><strong>The 8 per cent income tax election.</strong> Recorded as a flag because it removes the percentage tax from the summary. The tool computes no income tax of any kind.</p>
+      <p><strong>Low-series warning at 50 numbers left.</strong> This tool's own convention, so you have time to apply for the next authority.</p>
+      <p><strong>The implementing regulations.</strong> Republic Act No. 11976 is implemented by Revenue Regulations issued under it, and the Bureau has issued more than one on invoicing and the transition. We cite the statute and the sections of the Code by name and number, and we do not cite a regulation number we are not certain of. Check the current issuances on the Bureau's own site.</p>
+    </details>
+
+    <h2>How corrections work, and why there is no edit button</h2>
+    <p>A document on the register is never edited and never deleted. There is no screen in this tool that will change an issued invoice, and that is the point of it: the document your customer holds is the record, and a register that silently disagrees with it is worse than no register.</p>
+    <ul>
+      <li>A document issued in error is <strong>cancelled</strong>, with a reason and a date. It keeps its number, keeps its contents, keeps its place in the run and drops out of the sales figures. The correction goes out on the <em>next</em> number, carrying a reference to the one it replaces.</li>
+      <li>A form torn, misprinted or lost before anything was written on it is recorded as <strong>spoiled</strong>, with a reason, so the run of numbers has no unexplained hole.</li>
+      <li>Nothing may be dated in the future, and nothing may be dated before the last document of its kind — a number is spent on the day it is issued, in order.</li>
+      <li>An invoice with a live receipt against it cannot be cancelled until the receipt is, or the collection would be left applied to nothing.</li>
+      <li>Your VAT status is locked once documents have gone out under it. Changing it would make the register disagree with the documents your customers hold; a new registration means a new data file.</li>
+    </ul>
+
+    <h2>Other BIR tools, and where this one stops</h2>
+    <p>Open MSME has several tools around Philippine invoicing and they deliberately do not duplicate each other. This one is the <strong>service business's issuer and its bridge to the books of accounts</strong>: two documents, the ATC, the VAT-or-percentage-tax split, and the double entry. It does <strong>not</strong> do these, and the tool that does is named:</p>
+    <pre>EOPT-Compliant Sales Invoice Generator — field-by-field compliance of the invoice itself
+  https://sreenivas-sadhu-prabhakara.github.io/eopt-compliant-sales-invoice-generator/
+
+BIR Serial-Compliant Receipt Book — delivery receipts, billing statements, 2307 chasing, EIS export
+  https://sreenivas-sadhu-prabhakara.github.io/bir-serial-compliant-receipt-book-ph/
+
+BIR Receipt &amp; SC/PWD Discount Engine — the senior citizen and PWD discount, in the legally correct order
+  https://sreenivas-sadhu-prabhakara.github.io/bir-receipt-sc-pwd-discount-engine/</pre>
+    <p>This tool has <strong>no senior citizen or PWD discount engine</strong>, <strong>no delivery receipts or billing statements</strong>, <strong>no e-invoicing transmission</strong> and <strong>no purchase journal or cash disbursements book</strong> — it knows nothing about what you bought. It writes the sales side of your books and stops there.</p>
+
+    <h2>Install &amp; run</h2>
+    <p>One binary, nothing outside the Go standard library. With Go 1.25 or later:</p>
+    <pre># build it once, then run the binary anywhere
+go build -o bir-sales-invoice-official-receipt .
+./bir-sales-invoice-official-receipt
+
+# or run it straight from the source directory
+go run .
+
+# choose a different port or data file
+./bir-sales-invoice-official-receipt -addr 127.0.0.1:8244 -data ~/invoices.json
+
+# run the tests
+go test ./...</pre>
+    <p>Then open <code>http://127.0.0.1:8080/</code>. It binds to the loopback address, so it is not reachable from your network unless you deliberately change <code>-addr</code>.</p>
+    <p>Start under <strong>Registration</strong>: your registered name, business style, taxpayer number with branch code and address; whether you are registered for VAT; the Alphanumeric Tax Codes from your Form 2303; and the number range from your Authority to Print. Nothing can be issued until a range is registered, because the numbers come out of an approved range and nowhere else.</p>
+
+    <h2>What it stores</h2>
+    <p>One JSON file, at the path given by <code>-data</code>, printed when the tool starts and shown in the interface. It holds your registration, your codes, your ranges and every document you have issued. It is written with owner-only permissions and written atomically — to a temporary file in the same directory, then renamed into place — so an interrupted write cannot corrupt what you already had. Money is stored as decimal strings and held in memory as integer centavos; it never touches a binary float. Back it up by copying that one file.</p>
+    <p>Nothing leaves your machine. The interface is embedded in the binary, the tool binds to loopback, and it makes <strong>no outbound network call of any kind</strong> — no account, no telemetry, no analytics, no update check, no third-party script or font, and no connection to any Bureau system. It submits nothing on your behalf.</p>
+
+    <h2>Features</h2>
+    <div class="featgrid">
+      <div class="feat">
+        <h3>Gap-free, append-only numbering</h3>
+        <p>The next number and only the next number, out of a range you registered from your Authority to Print. Never outside it, never twice, never back-dated, never deleted. A control sheet lists every unaccounted-for number below the highest one used.</p>
+      </div>
+      <div class="feat">
+        <h3>Checks before a number is spent</h3>
+        <p>Every mandated field, checked as you type and again before issue, each finding naming the rule it rests on. A dry run prices and checks a draft without spending anything.</p>
+      </div>
+      <div class="feat">
+        <h3>The VAT split that reconciles</h3>
+        <p>VAT worked once on the sum of the VATable lines, so the printed tax is always the rate times the printed sales. Prices typed inclusive or exclusive; the figures add up either way.</p>
+      </div>
+      <div class="feat">
+        <h3>Non-VAT means non-VAT</h3>
+        <p>A business that is not registered for VAT charges none, and no line on its document may say otherwise. The percentage tax is accrued in the summary instead, on both possible bases.</p>
+      </div>
+      <div class="feat">
+        <h3>Your own tax codes, never ours</h3>
+        <p>The ATCs come off your Certificate of Registration. The tool checks the code on a document is one you registered and does not contradict your VAT status, and totals sales by code.</p>
+      </div>
+      <div class="feat">
+        <h3>Business style, as a field</h3>
+        <p>On the seller and on the customer, with the interface explaining what the Code means by the phrase — the trade name, not a description of what the business does.</p>
+      </div>
+      <div class="feat">
+        <h3>Receipts that cannot over-settle</h3>
+        <p>A receipt applies cash and withheld tax against named invoices, never more than one has open on it and never to a cancelled one. Cash plus withholding always equals what it settled.</p>
+      </div>
+      <div class="feat">
+        <h3>Double entry that balances</h3>
+        <p>Sales journal or general journal for invoices, cash receipts book for collections, in the account titles you chose. The page shows the debits against the credits, and would say loudly if they ever disagreed.</p>
+      </div>
+      <div class="feat">
+        <h3>Three columnar exports</h3>
+        <p>Sales journal, cash receipts book and the raw double entry, each footing to a totals row, in the shape of the page you are copying them onto. Plain decimals, so a spreadsheet reads them as numbers.</p>
+      </div>
+      <div class="feat">
+        <h3>A printable document</h3>
+        <p>Your registered details, the heading and number, the customer with their business style and taxpayer number, the lines, the breakdown, and the authority the series came from.</p>
+      </div>
+      <div class="feat">
+        <h3>Quarter at a time</h3>
+        <p>The books by any window or by calendar quarter, with the month-by-month page, the sales by tax code, receivables still open and the collections against them.</p>
+      </div>
+      <div class="feat">
+        <h3>Nothing leaves the machine</h3>
+        <p>One local binary, one local file, owner-only, written atomically. No account, no telemetry, no portal connection, and no filing on your behalf.</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <p><strong>Rates, thresholds and invoicing rules change, and the transition under the Ease of Paying Taxes Act is still being implemented through Revenue Regulations.</strong> Every rate and threshold in this tool is a default, stated in the interface, labelled <em>verify against the current BIR issuance</em>, and overridable — and the tool's arithmetic follows your figure once you have set one. Where a figure could not be sourced with confidence, this tool ships no figure rather than a plausible one.</p>
+      <p>This is a record-keeping tool. It is not legal or tax advice, it is not a filing service, it submits nothing on your behalf, and it is connected to no Bureau system. It knows only what you typed in: a document you did not record cannot appear, and a number typed wrongly stays wrong. The documents it prints are compliant only to the extent that the details you entered are the details on your own registration and Authority to Print.</p>
+      <p>Confirm your registered details, your Alphanumeric Tax Codes, your number ranges, and every rate and threshold with your own <strong>Certificate of Registration (BIR Form 2303)</strong>, your <strong>Authority to Print</strong>, your revenue district office or your accountant before you rely on anything here.</p>
+    </div>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

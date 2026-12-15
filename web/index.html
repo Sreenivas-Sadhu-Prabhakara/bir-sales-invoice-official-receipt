@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>BIR Sales Invoice &amp; Official Receipt Issuer · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Invoice &amp; Receipt Issuer <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your register is stored"></span>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Professional and service MSMEs · Philippines</p>
+    <h1>Sales invoices and official receipts, numbered in order and posted to your books</h1>
+    <p class="lede">Since the Ease of Paying Taxes Act the <strong>invoice</strong> is the document that records a sale of services and the official receipt only acknowledges the money. This issues both from your own registered number series, refuses to spend a number while a mandated field is missing, records the tax code from your Certificate of Registration against every document, and turns the lot into the double entry your books of accounts need.</p>
+    <div class="who">
+      <span class="pill">Consultants, agencies, clinics, firms, freelancers</span>
+      <span class="pill reg">NIRC ss. 108 · 113 · 116 · 237 · 238 · RA 11976</span>
+      <span class="pill">Runs on your machine · files nothing</span>
+    </div>
+  </section>
+
+  <div class="statusline" id="statusline"></div>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="invoice" aria-pressed="true">Issue an invoice</button>
+    <button type="button" data-tab="receipt" aria-pressed="false">Issue a receipt</button>
+    <button type="button" data-tab="documents" aria-pressed="false">Documents</button>
+    <button type="button" data-tab="books" aria-pressed="false">Books of accounts</button>
+    <button type="button" data-tab="registration" aria-pressed="false">Registration</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- ───────── issue an invoice ───────── -->
+  <section class="card panel" id="panel-invoice">
+    <h2>Sales invoice <span class="nextnum" id="invoice-next"></span></h2>
+    <p class="hint">The number is not spent until you issue. Everything below is checked as you type, and anything marked <em>fix</em> stops the document going out.</p>
+
+    <div class="row2">
+      <div class="field">
+        <label for="inv-date">Date of the transaction</label>
+        <div class="inp"><input type="date" id="inv-date"></div>
+      </div>
+      <div class="field">
+        <label for="inv-atc">Alphanumeric Tax Code <span class="hint">from your Form 2303</span></label>
+        <select id="inv-atc"></select>
+      </div>
+    </div>
+
+    <h3 class="sub">Customer</h3>
+    <div class="row2">
+      <div class="field">
+        <label for="inv-buyer-name">Registered name</label>
+        <div class="inp"><input type="text" id="inv-buyer-name" autocomplete="off" placeholder="Acme Trading Corporation"></div>
+      </div>
+      <div class="field">
+        <label for="inv-buyer-style">Business style <span class="hint">their trade name, if different</span></label>
+        <div class="inp"><input type="text" id="inv-buyer-style" autocomplete="off" placeholder="Acme"></div>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="inv-buyer-tin">Taxpayer identification number</label>
+        <div class="inp"><input type="text" id="inv-buyer-tin" autocomplete="off" inputmode="numeric" placeholder="000-000-000-00000"></div>
+      </div>
+      <div class="field">
+        <label for="inv-buyer-address">Address</label>
+        <div class="inp"><input type="text" id="inv-buyer-address" autocomplete="off" placeholder="5 Rizal Avenue, Makati City"></div>
+      </div>
+    </div>
+    <div class="toggles">
+      <label><input type="checkbox" id="inv-buyer-vat"> The customer is VAT-registered</label>
+      <label id="inv-inclusive-wrap"><input type="checkbox" id="inv-inclusive"> The prices below already include VAT</label>
+    </div>
+
+    <h3 class="sub">What was done</h3>
+    <div class="tablewrap">
+      <table class="breakdown lines" id="inv-lines">
+        <thead>
+          <tr><th>Description of the service</th><th>Unit</th><th class="num">Quantity</th><th class="num">Unit cost</th><th>Treatment</th><th class="num">Amount</th><th></th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="btnrow">
+      <button class="btn ghost" type="button" id="inv-add-line">Add a line</button>
+    </div>
+
+    <div class="row2">
+      <div class="field">
+        <label for="inv-reference">Your own reference <span class="hint">engagement, matter, job number</span></label>
+        <div class="inp"><input type="text" id="inv-reference" autocomplete="off"></div>
+      </div>
+      <div class="field">
+        <label for="inv-replaces">Replaces invoice number <span class="hint">leave blank unless this corrects a cancelled one</span></label>
+        <div class="inp"><input type="number" id="inv-replaces" min="0" step="1"></div>
+      </div>
+    </div>
+    <div class="field">
+      <label for="inv-remarks">Remarks printed on the document</label>
+      <div class="inp"><input type="text" id="inv-remarks" autocomplete="off"></div>
+    </div>
+
+    <div id="inv-review"></div>
+    <div class="btnrow">
+      <button class="btn" type="button" id="inv-issue">Issue this invoice</button>
+    </div>
+  </section>
+
+  <!-- ───────── issue a receipt ───────── -->
+  <section class="card panel" id="panel-receipt" hidden>
+    <h2>Official receipt <span class="nextnum" id="receipt-next"></span></h2>
+    <p class="hint">A receipt acknowledges money against invoices already issued. It cannot settle more than an invoice has open on it, and it cannot be applied to a cancelled one.</p>
+
+    <div class="row2">
+      <div class="field">
+        <label for="rec-date">Date received</label>
+        <div class="inp"><input type="date" id="rec-date"></div>
+      </div>
+      <div class="field">
+        <label for="rec-atc">Alphanumeric Tax Code</label>
+        <select id="rec-atc"></select>
+      </div>
+    </div>
+
+    <h3 class="sub">Open invoices</h3>
+    <div class="tablewrap">
+      <table class="breakdown open" id="rec-open">
+        <thead>
+          <tr><th>Apply</th><th>Invoice</th><th>Date</th><th>Customer</th><th class="num">Total</th><th class="num">Outstanding</th><th class="num">Applying</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="rec-open-empty" hidden>No invoice has anything open on it.</p>
+
+    <div class="row2">
+      <div class="field">
+        <label for="rec-withheld">Tax withheld by the customer</label>
+        <div class="inp"><input type="text" id="rec-withheld" autocomplete="off" inputmode="decimal" placeholder="0.00"></div>
+      </div>
+      <div class="field">
+        <label for="rec-means">How the money came in</label>
+        <div class="inp"><input type="text" id="rec-means" autocomplete="off" placeholder="bank transfer, cheque 00123, cash"></div>
+      </div>
+    </div>
+    <div class="field">
+      <label for="rec-remarks">Remarks printed on the receipt</label>
+      <div class="inp"><input type="text" id="rec-remarks" autocomplete="off"></div>
+    </div>
+
+    <div id="rec-review"></div>
+    <div class="btnrow">
+      <button class="btn" type="button" id="rec-issue">Issue this receipt</button>
+    </div>
+  </section>
+
+  <!-- ───────── documents ───────── -->
+  <section class="card panel" id="panel-documents" hidden>
+    <h2>Every number, and what became of it</h2>
+    <div class="row2">
+      <div class="field">
+        <label for="doc-kind">Document</label>
+        <select id="doc-kind">
+          <option value="">Both</option>
+          <option value="invoice">Sales invoices</option>
+          <option value="receipt">Official receipts</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="doc-status">Status</label>
+        <select id="doc-status">
+          <option value="">Any</option>
+          <option value="issued">Issued</option>
+          <option value="cancelled">Cancelled</option>
+          <option value="spoiled">Spoiled</option>
+        </select>
+      </div>
+    </div>
+    <div class="tablewrap">
+      <table class="breakdown docs" id="doc-table">
+        <thead>
+          <tr><th>Number</th><th>Date</th><th>Customer</th><th>ATC</th><th class="num">Total</th><th>Status</th><th></th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="doc-empty" hidden>Nothing has been issued yet.</p>
+    <p class="note">A document is never edited and never deleted. It is <strong>cancelled</strong> with a reason, keeping its number, its contents and its place in the run — and the correction goes out on a new number that says which document it replaces. A form torn or misprinted before anything was written on it is recorded as <strong>spoiled</strong>, so the run of numbers has no unexplained hole.</p>
+
+    <h3 class="sub">Record a spoiled form</h3>
+    <div class="row3">
+      <div class="field">
+        <label for="spoil-kind">Document</label>
+        <select id="spoil-kind"></select>
+      </div>
+      <div class="field">
+        <label for="spoil-number">Number</label>
+        <div class="inp"><input type="number" id="spoil-number" min="1" step="1"></div>
+      </div>
+      <div class="field">
+        <label for="spoil-reason">Why</label>
+        <div class="inp"><input type="text" id="spoil-reason" autocomplete="off" placeholder="printer jammed, form torn"></div>
+      </div>
+    </div>
+    <div class="btnrow"><button class="btn ghost" type="button" id="spoil-go">Record it</button></div>
+
+    <div id="doc-print"></div>
+  </section>
+
+  <!-- ───────── books of accounts ───────── -->
+  <section class="card panel" id="panel-books" hidden>
+    <h2>Books of accounts</h2>
+    <div class="row3">
+      <div class="field">
+        <label for="books-from">From</label>
+        <div class="inp"><input type="date" id="books-from"></div>
+      </div>
+      <div class="field">
+        <label for="books-to">To</label>
+        <div class="inp"><input type="date" id="books-to"></div>
+      </div>
+      <div class="field">
+        <label for="books-quarter">Or a quarter</label>
+        <select id="books-quarter"></select>
+      </div>
+    </div>
+    <div id="books-out"></div>
+    <div class="btnrow" id="books-downloads"></div>
+    <p class="note">The invoices are posted on the date they were issued and the receipts on the date the money came in, which is why the sales in a window and the collections in it are different figures. This tool writes the <strong>sales side only</strong>: it knows nothing about what you bought, so it has nothing to put in a purchase journal or a cash disbursements book. Account titles are your own and are set under Registration.</p>
+  </section>
+
+  <!-- ───────── registration ───────── -->
+  <section class="card panel" id="panel-registration" hidden>
+    <h2>Your registration</h2>
+    <p class="hint">Everything here comes off your own Certificate of Registration (BIR Form 2303) and your Authority to Print. Nothing is looked up and nothing is filed.</p>
+
+    <h3 class="sub">The business, as the Bureau has it registered</h3>
+    <div class="row2">
+      <div class="field">
+        <label for="seller-name">Registered name</label>
+        <div class="inp"><input type="text" id="seller-name" autocomplete="off"></div>
+      </div>
+      <div class="field">
+        <label for="seller-style">Business style <span class="hint">the trade name you operate under, not what you do</span></label>
+        <div class="inp"><input type="text" id="seller-style" autocomplete="off"></div>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="seller-tin">Taxpayer identification number</label>
+        <div class="inp"><input type="text" id="seller-tin" autocomplete="off" inputmode="numeric"></div>
+      </div>
+      <div class="field">
+        <label for="seller-branch">Branch code</label>
+        <div class="inp"><input type="text" id="seller-branch" autocomplete="off" inputmode="numeric" placeholder="00000"></div>
+      </div>
+    </div>
+    <div class="field">
+      <label for="seller-address">Registered address</label>
+      <div class="inp"><input type="text" id="seller-address" autocomplete="off"></div>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="seller-activity">Registered activity <span class="hint">as printed on the certificate</span></label>
+        <div class="inp"><input type="text" id="seller-activity" autocomplete="off"></div>
+      </div>
+      <div class="field">
+        <label for="seller-rdo">Revenue district office</label>
+        <div class="inp"><input type="text" id="seller-rdo" autocomplete="off"></div>
+      </div>
+    </div>
+    <div class="toggles">
+      <label><input type="checkbox" id="seller-vat"> Registered for VAT</label>
+      <label><input type="checkbox" id="seller-eight"> I elected the 8% income tax in lieu of the graduated rates and the percentage tax</label>
+    </div>
+    <p class="note" id="seller-vat-locked" hidden>Documents have already gone out under your current VAT status, so it is locked. Changing it would make this register disagree with the documents your customers hold; start a new data file for a new registration.</p>
+
+    <h3 class="sub">Rates and thresholds</h3>
+    <p class="hint">Every one of these is a default, not a finding of law. Check each against the current BIR issuance before you rely on it.</p>
+    <div class="row3">
+      <div class="field">
+        <label for="seller-vatrate">VAT rate, per cent</label>
+        <div class="inp"><input type="text" id="seller-vatrate" inputmode="decimal"></div>
+      </div>
+      <div class="field">
+        <label for="seller-ptrate">Percentage tax rate, per cent</label>
+        <div class="inp"><input type="text" id="seller-ptrate" inputmode="decimal"></div>
+      </div>
+      <div class="field">
+        <label for="seller-threshold">Customer details required from</label>
+        <div class="inp"><input type="text" id="seller-threshold" inputmode="decimal"></div>
+      </div>
+    </div>
+    <div class="field">
+      <label for="seller-wh">Expected withholding rate, per cent <span class="hint">shown beside what the customer actually withheld; nothing turns on it</span></label>
+      <div class="inp"><input type="text" id="seller-wh" inputmode="decimal"></div>
+    </div>
+
+    <h3 class="sub">Chart of accounts</h3>
+    <p class="hint">The titles the double entry is written against. The Bureau prescribes none of them; these are the ordinary titles for a service business.</p>
+    <div class="row3">
+      <div class="field"><label for="acct-receivable">Receivable</label><div class="inp"><input type="text" id="acct-receivable"></div></div>
+      <div class="field"><label for="acct-income">Service income</label><div class="inp"><input type="text" id="acct-income"></div></div>
+      <div class="field"><label for="acct-vat">Output VAT</label><div class="inp"><input type="text" id="acct-vat"></div></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="acct-cash">Cash</label><div class="inp"><input type="text" id="acct-cash"></div></div>
+      <div class="field"><label for="acct-wh">Creditable withholding tax</label><div class="inp"><input type="text" id="acct-wh"></div></div>
+    </div>
+    <div class="btnrow"><button class="btn" type="button" id="seller-save">Save the registration</button></div>
+
+    <h3 class="sub">Alphanumeric Tax Codes you are registered for</h3>
+    <p class="hint">This tool ships none of its own and will not guess one: the codes are printed on your Certificate of Registration, and a wrong code on a document is worse than a blank one. Copy them in exactly as they read.</p>
+    <div class="tablewrap">
+      <table class="breakdown atcs" id="atc-table">
+        <thead><tr><th>Code</th><th>What it covers</th><th>Treatment</th><th>Note</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="atc-empty" hidden>No codes yet.</p>
+    <div class="row3">
+      <div class="field">
+        <label for="atc-code">Code</label>
+        <div class="inp"><input type="text" id="atc-code" autocomplete="off" placeholder="as printed on Form 2303"></div>
+      </div>
+      <div class="field">
+        <label for="atc-describes">What it covers</label>
+        <div class="inp"><input type="text" id="atc-describes" autocomplete="off"></div>
+      </div>
+      <div class="field">
+        <label for="atc-treatment">Treatment</label>
+        <select id="atc-treatment"></select>
+      </div>
+    </div>
+    <div class="btnrow"><button class="btn ghost" type="button" id="atc-add">Add the code</button></div>
+
+    <h3 class="sub">Number series</h3>
+    <p class="hint">One range per document, from your Authority to Print or from the range approved for your system. Ranges of the same document and prefix may not overlap, and nothing may be dated before the authority date.</p>
+    <div id="series-states"></div>
+    <div class="row3">
+      <div class="field">
+        <label for="ser-kind">Document</label>
+        <select id="ser-kind"></select>
+      </div>
+      <div class="field">
+        <label for="ser-title">Title exactly as printed on the form</label>
+        <div class="inp"><input type="text" id="ser-title" autocomplete="off"></div>
+      </div>
+      <div class="field">
+        <label for="ser-prefix">Prefix <span class="hint">optional</span></label>
+        <div class="inp"><input type="text" id="ser-prefix" autocomplete="off" placeholder="SI"></div>
+      </div>
+    </div>
+    <div class="row3">
+      <div class="field">
+        <label for="ser-first">First number</label>
+        <div class="inp"><input type="number" id="ser-first" min="1" step="1"></div>
+      </div>
+      <div class="field">
+        <label for="ser-last">Last number</label>
+        <div class="inp"><input type="number" id="ser-last" min="1" step="1"></div>
+      </div>
+      <div class="field">
+        <label for="ser-digits">Printed digits <span class="hint">blank follows the range</span></label>
+        <div class="inp"><input type="number" id="ser-digits" min="0" max="12" step="1"></div>
+      </div>
+    </div>
+    <div class="row3">
+      <div class="field">
+        <label for="ser-atp">Authority to Print number</label>
+        <div class="inp"><input type="text" id="ser-atp" autocomplete="off"></div>
+      </div>
+      <div class="field">
+        <label for="ser-atpdate">Authority date</label>
+        <div class="inp"><input type="date" id="ser-atpdate"></div>
+      </div>
+      <div class="field">
+        <label for="ser-valid">Valid until <span class="hint">if your authority states one</span></label>
+        <div class="inp"><input type="date" id="ser-valid"></div>
+      </div>
+    </div>
+    <div class="field">
+      <label for="ser-printer">Printer, as on the authority</label>
+      <div class="inp"><input type="text" id="ser-printer" autocomplete="off"></div>
+    </div>
+    <div class="btnrow"><button class="btn ghost" type="button" id="ser-add">Register the range</button></div>
+
+    <h3 class="sub">Where your register is kept</h3>
+    <p class="note" id="data-file-full"></p>
+    <p class="note">One JSON file, written with owner-only permissions and written atomically. It holds your customers, their taxpayer numbers and what you billed them. Nothing leaves this machine: the interface is embedded in the binary, the tool binds to the loopback address, and it makes no outbound request of any kind. It files nothing on your behalf and is connected to no Bureau system.</p>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
